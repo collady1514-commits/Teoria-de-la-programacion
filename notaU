@@ -1,0 +1,159 @@
+#include <stdio.h>
+
+float calcularPromedioUnidad(int n);
+float calcularACD();
+float calcularAPE();
+float calcularAA();
+float calcularES();
+void calcularNotaCualitativaFinal(float notaC);
+
+int main(){
+
+    //Variables
+    float unidad1=0,unidad2=0,unidad3=0,notaC;
+    const int NUMEROUNIDADES=3;
+    //Utilice un if para ir guardando la nota de las unidades para al final calcuar el promedio final
+    for(int i=1; i<=NUMEROUNIDADES; i++){
+        if(i==1){
+            unidad1=calcularPromedioUnidad(i);
+        }else if(i==2){
+            unidad2=calcularPromedioUnidad(i);
+        }else if(i==3){
+            unidad3=calcularPromedioUnidad(i);
+        }
+        
+    }
+    notaC=(unidad1+unidad2+unidad3)/3;
+
+    printf("\n--Su promedio final: %.2f",notaC);
+    calcularNotaCualitativaFinal(notaC);
+    
+    return 0;
+}
+//Calcular promedio
+float calcularPromedioUnidad(int n){
+    printf(" \nUnidad %i \n", n);
+    float ponderadoACD = calcularACD();
+    printf("\nEl ponderado final del ACD para la Unidad-%i es: %.2f \n", n, ponderadoACD);
+
+    float ponderadoAPE = calcularAPE();
+    printf("\nEl ponderado final del APE para la Unidad-%i es: %.2f \n", n, ponderadoAPE);
+
+    float ponderadoAA = calcularAA();
+    printf("\nEl ponderado final del AA para la Unidad-%i es: %.2f \n", n, ponderadoAA);
+
+    float ponderadoES = calcularES();
+    printf("\nEl ponderado final del ES para la Unidad-%i es: %.2f \n", n, ponderadoES);
+
+    float notaTotalUnidad=ponderadoACD+ponderadoAPE+ponderadoAA+ponderadoES;
+    printf("\nLa nota total de la Unidad-%i es: %.2f \n", n, notaTotalUnidad);
+
+    return notaTotalUnidad;
+
+}
+//Calcular el ponderado del ACD
+float calcularACD(){
+    int numeroActividades;
+    float nota, sumaNotas=0;
+    
+    printf("\n --ACD-- \n");
+
+    do{
+    printf("\n----Ingrese el numero de actividades---\n");
+    scanf("%i",&numeroActividades);
+    }while(numeroActividades<=0);
+
+    for (int i=0; i<numeroActividades; i++){
+        do{
+            printf("\n Ingrese la nota de la Actividad %i: \n", i+1);
+            scanf("%f", &nota);
+        }while(nota<0 || nota>10);
+        sumaNotas=sumaNotas+nota;
+    }
+    float resultado = (sumaNotas / numeroActividades ) * 0.2;
+    
+    return resultado;
+}
+//Calcular el ponderado del APE
+float calcularAPE(){
+    int numeroActividades;
+    float nota, sumaNotas=0;
+    printf("\n --APE-- \n");
+
+    do{
+    printf("\n----Ingrese el numero de actividades---\n");
+    scanf("%i",&numeroActividades);
+    }while(numeroActividades<=0);
+
+    for (int i=0; i<numeroActividades; i++){
+        do{
+            printf("\n Ingrese la nota de la Actividad %i: \n", i+1);
+            scanf("%f", &nota);
+        }while(nota<0 || nota>10);
+        sumaNotas=sumaNotas+nota;
+    }
+    float resultado = (sumaNotas / numeroActividades ) * 0.25;
+    
+    return resultado;
+}
+//Calcular el ponderado del AA
+float calcularAA(){
+    int numeroActividades;
+    float nota, sumaNotas=0;
+    printf("\n --AA-- \n");
+
+    do{
+        printf("\n----Ingrese el numero de actividades---\n");
+        scanf("%i",&numeroActividades);
+    }while(numeroActividades<=0);
+
+    for (int i=0; i<numeroActividades; i++){
+        do{
+            printf("\n Ingrese la nota de la Actividad %i: \n", i+1);
+            scanf("%f", &nota);
+        }while(nota<0 || nota>10);
+        sumaNotas=sumaNotas+nota;
+    }
+    float resultado = (sumaNotas / numeroActividades ) * 0.2;
+    
+    return resultado;
+}
+//Calcular el ponderado del ES
+float calcularES(){
+    float notaABP, notaPD,porcentajeABP, porcentajeP;
+    
+    printf("\n --ES-- \n");
+
+    do{
+        printf("\n----Ingrese la nota de ABP---\n");
+        scanf("%f",&notaABP);
+    }while(notaABP<0 || notaABP>10);
+  
+    do{
+        printf("\n----Ingrese la nota de portafolio digital---\n");
+        scanf("%f",&notaPD);
+    }while(notaPD<0||notaPD>10);
+
+       do {
+        printf("\n----Ingrese el porcentaje para la Evaluacion---\n");
+        scanf("%f", &porcentajeABP);
+        printf("\n----Ingrese el porcentaje para el Portafolio---- \n");
+        scanf("%f", &porcentajeP);
+    }while((porcentajeABP+porcentajeP)!=100);
+    //Promedio Simple
+    float resultado=(notaABP*(porcentajeABP/100))+(notaPD*(porcentajeP/100));
+    
+    //Ponderado
+    float resultadoPonderadoEs=resultado*0.35;
+    return resultadoPonderadoEs;
+} 
+//Calcular la nota final cualitativa
+void calcularNotaCualitativaFinal (float notaC){
+    if(notaC>=7){
+    printf("\nAPROBADO\n");
+    }else if(notaC>=2.5&&notaC<7)
+    printf("\nSUPLETORIO\n");
+    else{
+    printf("\nREPROBADO\n");
+    }
+}
